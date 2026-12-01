@@ -1,0 +1,26 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "auftragsportal-api",
+	"main": "src/index.js",
+	"compatibility_date": "2026-11-29",
+	"vars": {
+		// Use the Pages origin only (no repository path).
+		"CORS_ORIGINS": "https://armin2015078-bot.github.io"
+	},
+	"secrets": {
+		"required": ["ADMIN_PASSWORD"]
+	},
+	"d1_databases": [
+		{
+			"binding": "auftragsportal_db",
+			"database_name": "auftragsportal-db",
+			"database_id": "fdc08b11-1fee-4224-8795-3cf52e8b67c4",
+			"migrations_dir": "migrations"
+		}
+	],
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": true
+	}
+}

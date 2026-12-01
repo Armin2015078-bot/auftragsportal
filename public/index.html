@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f6f7f5" />
+		<meta name="description" content="Aufträge einreichen und den Status ansehen." />
+		<meta name="referrer" content="no-referrer" />
+		<title>Auftrag</title>
+		<link rel="stylesheet" href="./styles.css" />
+		<script src="./config.js" defer></script>
+		<script src="./app.js" defer></script>
+	</head>
+	<body>
+		<header class="topbar">
+			<nav class="main-nav" aria-label="Hauptnavigation">
+				<a href="#new" data-nav="new">Neuer Auftrag</a>
+				<a href="#status" data-nav="status">Status</a>
+			</nav>
+			<a class="admin-link" href="#admin">Admin <span aria-hidden="true">↗</span></a>
+		</header>
+
+		<main>
+			<section id="home-view" class="view">
+				<div class="hero">
+					<div class="hero-copy">
+						<h1>Auftrag einreichen.<br /><em>Status verfolgen.</em></h1>
+						<div class="hero-actions">
+							<a class="button button-dark" href="#new">Neuer Auftrag <span aria-hidden="true">↗</span></a>
+							<a class="text-link" href="#status">Auftrag ansehen <span aria-hidden="true">→</span></a>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="new-view" class="view form-view hidden">
+				<div class="simple-form">
+					<form id="request-form" class="panel request-form">
+						<div class="form-heading"><span class="eyebrow">NEUER AUFTRAG</span><h1>Auftrag einreichen</h1></div>
+						<label class="field">Name<input name="customer_name" autocomplete="name" maxlength="120" required /></label>
+						<label class="field">Titel<input name="title" maxlength="200" required /></label>
+						<label class="field">Beschreibung<textarea name="description" maxlength="10000" rows="4"></textarea></label>
+						<button class="button button-dark button-wide" type="submit"><span class="submit-label">Absenden</span><span aria-hidden="true">↗</span></button>
+					</form>
+				</div>
+			</section>
+
+			<section id="status-view" class="view form-view hidden">
+				<div id="saved-orders" class="saved-orders panel">
+					<div class="saved-orders-heading"><div><span class="eyebrow">STATUS</span><h1>Deine Aufträge</h1><p>In diesem Browser gespeichert</p></div></div>
+					<div id="saved-order-list" class="saved-order-list" aria-live="polite"></div>
+				</div>
+				<div id="customer-view" class="customer-layout hidden"></div>
+			</section>
+
+			<section id="admin-view" class="view admin-view hidden">
+				<div id="admin-login" class="gate-card panel">
+					<span class="eyebrow">ADMIN</span><h1>Anmelden</h1>
+					<form id="login-form" class="login-form"><label class="field">Passwort<input name="password" type="password" autocomplete="current-password" required /></label><button class="button button-dark button-wide" type="submit">Anmelden <span aria-hidden="true">→</span></button></form>
+				</div>
+				<div id="dashboard" class="dashboard hidden">
+					<div class="dashboard-header"><div><h1>Aufträge</h1></div><div class="dashboard-actions"><button id="new-ticket-button" class="button button-dark">＋ Neuer Auftrag</button><button id="logout-button" class="button button-outline">Abmelden</button></div></div>
+					<div id="stats" class="stats-grid"></div>
+					<div class="workspace">
+						<div class="ticket-panel panel"><div class="list-toolbar"><h2>Alle</h2><input id="ticket-search" class="search-input" type="search" placeholder="Suchen…" aria-label="Aufträge durchsuchen" /></div><div class="filter-row"><button class="filter-chip active" data-filter="all">Alle</button><button class="filter-chip" data-filter="open">Offen</button><button class="filter-chip" data-filter="in_progress">In Arbeit</button><button class="filter-chip" data-filter="waiting">Warten</button><button class="filter-chip" data-filter="completed">Fertig</button></div><div id="ticket-list" class="ticket-list"></div></div>
+						<aside id="ticket-detail" class="detail-panel panel empty-detail"><h3>Auftrag auswählen</h3></aside>
+					</div>
+				</div>
+			</section>
+		</main>
+		<dialog id="create-dialog" class="create-dialog"><form id="create-ticket-form" class="panel"><button type="button" class="dialog-close" aria-label="Schließen">×</button><span class="eyebrow">NEUER AUFTRAG</span><h2>Auftrag anlegen</h2><label class="field">Name<input name="customer_name" maxlength="120" required /></label><label class="field">Titel<input name="title" maxlength="200" required /></label><label class="field">Beschreibung<textarea name="description" rows="4" maxlength="10000"></textarea></label><button class="button button-dark button-wide" type="submit">Auftrag erstellen</button></form></dialog>
+		<div id="toast" class="toast" role="status" aria-live="polite"></div>
+	</body>
+</html>
