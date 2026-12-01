@@ -1,4 +1,4 @@
-// Leave empty locally; set the Worker URL when publishing the frontend on GitHub Pages.
+// Cloudflare Worker API URL used by the GitHub Pages frontend.
 window.PORTAL_CONFIG = {
-	apiBase: "",
+	apiBase: "https://auftragsportal.armin-ruehling.workers.dev",
 };
